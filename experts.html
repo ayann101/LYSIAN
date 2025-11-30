@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meet The Experts | LYSIAN</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">LYSIAN</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="construction.html">Projects</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="experts.html" class="active">Experts</a></li>
+        </ul>
+        <div class="nav-actions">
+            <div class="contact-box">
+                <button class="contact-btn"><i class="fas fa-phone-alt"></i> <span>Contact</span></button>
+                <div class="contact-dropdown">
+                    <a href="#"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                    <a href="#"><i class="fas fa-phone"></i> Call Now</a>
+                </div>
+            </div>
+            <div class="menu-btn"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <header class="hero" style="min-height: 50vh; background-image: url('https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1920&q=80');">
+        <div class="hero-content">
+            <h3>The Visionaries</h3>
+            <h1>OUR <span class="gold-text">MAESTROS</span></h1>
+            <p>Meet the brilliant minds crafting luxury spaces.</p>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="section-head">
+            <h2>Leadership <span class="gold-text">&</span> Team</h2>
+            <p>Click on a profile to explore their exclusive portfolio.</p>
+        </div>
+
+        <div class="gallery-grid" id="expert-container">
+            </div>
+    </section>
+
+    <div id="portfolio-modal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h2 id="modal-name" style="font-family: var(--font-head);">Expert Name</h2>
+            <p id="modal-role" class="gold-text" style="margin-bottom: 20px; font-weight: bold;">Role</p>
+            
+            <div class="gallery-grid" id="modal-gallery-grid" style="gap:15px;"></div>
+            
+            <button class="btn-gold" style="width:100%; margin-top:30px;">Request Consultation</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <div class="logo">LYSIAN</div>
+                <p>Building dreams with precision and luxury since 2025.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <a href="construction.html">Projects</a>
+                <a href="shop.html">Shop</a>
+                <a href="experts.html">Hire Experts</a>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 LYSIAN Group.</p>
+            <button onclick="openAdminPanel()" class="admin-link-footer">Admin Panel</button>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

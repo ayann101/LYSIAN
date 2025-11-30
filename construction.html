@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | LYSIAN</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">LYSIAN</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="construction.html" class="active">Projects</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="experts.html">Hire Experts</a></li>
+        </ul>
+    </nav>
+
+    <section class="page-header-bg">
+        <h1>Construction & <span class="gold-text">Architecture</span></h1>
+    </section>
+
+    <section class="section">
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterProjects('all')">All Projects</button>
+            <button class="filter-btn" onclick="filterProjects('Hotel')">Hotels (Commercial)</button>
+            <button class="filter-btn" onclick="filterProjects('Luxury')">Luxury Villas</button>
+            <button class="filter-btn" onclick="filterProjects('Mid')">Mid-Range</button>
+            <button class="filter-btn" onclick="filterProjects('Low')">Budget Homes</button>
+        </div>
+
+        <div class="project-grid" id="construction-container">
+            </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <h3>LYSIAN GROUP</h3>
+            <button onclick="openAdminPanel()" class="admin-link-footer">Admin Login</button>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

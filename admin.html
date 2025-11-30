@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LYSIAN Admin Panel</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Admin Panel ke liye alag se styling */
+        body { background-color: #f4f4f4; }
+        .admin-container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        
+        /* Login Screen */
+        #login-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #111; display: flex; justify-content: center; align-items: center; z-index: 2000;
+        }
+        .login-box { background: white; padding: 40px; border-radius: 10px; text-align: center; border-top: 5px solid #D4AF37; }
+        .login-box input { padding: 10px; width: 100%; margin: 10px 0; border: 1px solid #ddd; }
+        
+        /* Dashboard */
+        .dashboard-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .dashboard-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 20px; }
+        
+        .panel-card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 5px; }
+        .form-group input, .form-group select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; }
+        
+        /* Table */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #eee; padding: 10px; text-align: left; }
+        th { background: #333; color: #D4AF37; }
+        .preview-img { width: 50px; height: 50px; object-fit: cover; border-radius: 4px; }
+        .delete-btn { background: red; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen">
+        <div class="login-box">
+            <h2>LYSIAN ADMIN</h2>
+            <p>Please Login to Manage</p>
+            <input type="password" id="password-input" placeholder="Enter Password">
+            <button class="btn-gold" onclick="login()">Login</button>
+        </div>
+    </div>
+
+    <div class="admin-container" id="dashboard" style="display: none;">
+        <div class="dashboard-header">
+            <h2>Dashboard</h2>
+            <button onclick="logout()" style="background:red; color:white; border:none; padding:10px; cursor:pointer;">Logout</button>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="panel-card">
+                <h3>Add New Product/Project</h3>
+                <form onsubmit="addProduct(event)">
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="p-category">
+                            <option value="shop">Shop Item (Furniture/Decor)</option>
+                            <option value="construction">Construction Project</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" id="p-name" placeholder="Ex: Velvet Sofa" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Price (₹) (0 for Construction)</label>
+                        <input type="number" id="p-price" placeholder="45000">
+                    </div>
+                    <div class="form-group">
+                        <label>Image URL (Link)</label>
+                        <input type="text" id="p-image" placeholder="Paste image link here" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Details (Size/Material)</label>
+                        <input type="text" id="p-details" placeholder="Ex: Teak Wood | 3 Seater">
+                    </div>
+                    <button type="submit" class="btn-gold" style="width:100%">Upload Item</button>
+                </form>
+            </div>
+
+            <div class="panel-card">
+                <h3>Current Inventory</h3>
+                <table id="item-table">
+                    <thead>
+                        <tr>
+                            <th>Img</th>
+                            <th>Name</th>
+                            <th>Price</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- ADMIN JAVASCRIPT ---
+
+        // 1. Login Logic
+        function login() {
+            const pass = document.getElementById('password-input').value;
+            if(pass === "admin123") {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('dashboard').style.display = 'block';
+                loadTable(); // Table load karo
+            } else {
+                alert("Incorrect Password!");
+            }
+        }
+
+        function logout() { location.reload(); }
+
+        // 2. Add Product Logic
+        function addProduct(e) {
+            e.preventDefault();
+            
+            // Naya data bano
+            const newItem = {
+                id: Date.now(),
+                category: document.getElementById('p-category').value,
+                name: document.getElementById('p-name').value,
+                price: document.getElementById('p-price').value,
+                image: document.getElementById('p-image').value,
+                details: document.getElementById('p-details').value
+            };
+
+            // Purana data nikalo + Naya jodo
+            let items = JSON.parse(localStorage.getItem('lysianData')) || [];
+            items.push(newItem);
+            localStorage.setItem('lysianData', JSON.stringify(items));
+
+            alert("Item Added Successfully!");
+            e.target.reset(); // Form clear
+            loadTable(); // Table refresh
+        }
+
+        // 3. Load Table Logic
+        function loadTable() {
+            let items = JSON.parse(localStorage.getItem('lysianData')) || [];
+            const tbody = document.querySelector('#item-table tbody');
+            tbody.innerHTML = ""; // Pehle saaf karo
+
+            items.forEach((item, index) => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td><img src="${item.image}" class="preview-img"></td>
+                        <td>${item.name}<br><small>${item.category}</small></td>
+                        <td>₹${item.price}</td>
+                        <td><button class="delete-btn" onclick="deleteItem(${index})">X</button></td>
+                    </tr>
+                `;
+            });
+        }
+
+        // 4. Delete Logic
+        function deleteItem(index) {
+            let items = JSON.parse(localStorage.getItem('lysianData')) || [];
+            items.splice(index, 1);
+            localStorage.setItem('lysianData', JSON.stringify(items));
+            loadTable();
+        }
+    </script>
+</body>
+</html>
